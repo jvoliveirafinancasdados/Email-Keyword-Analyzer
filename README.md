@@ -1,56 +1,27 @@
-Ferramenta GUI para analisar emails e contar palavras-chave, gerando planilha Excel com resultados.
+# Palavras-chave em e-mails
 
-## Funcionalidades
-- Conexão segura com servidores IMAP (Outlook/Office365)
-- Extração e processamento de emails
-- Contagem de palavras-chave no corpo das mensagens
-- Geração automática de planilha Excel
-- Interface amigável com feedback visual
-- Tratamento de erros detalhado
+**Automação de dados · Python · IMAP · Excel**
 
-## Requisitos
-- Python 3.8+
-- Conta de email Outlook/Office365
+Quais mensagens contêm os termos pesquisados e quantas vezes cada termo aparece? O aplicativo coleta dados da caixa de entrada, normaliza o texto e organiza a contagem em uma linha por mensagem.
 
-## Instalação
-1. Clone o repositório:
+## Fluxo e métricas
+
+| Etapa | Comportamento verificável |
+| --- | --- |
+| Extração | IMAP sobre SSL para Outlook/Office 365, com até 20 IDs de mensagem por execução |
+| Transformação | Usa a parte `text/plain` em mensagens multipartes, converte o texto para minúsculas e normaliza espaços |
+| Contagem | Conta substrings não sobrepostas, com uma coluna por termo |
+| Exportação | Gera `emails_processados.xlsx` com assunto, remetente, data e contagens |
+
+Confira a implementação em [main.py](./main.py). O limite e o nome do arquivo acima refletem o código.
+
+## Rodar localmente
+
 ```bash
-git clone https://github.com/seu-usuario/email-keyword-analyzer.git
-cd email-keyword-analyzer
-```
-
-2. Instale as dependências:
-```bash
-pip install flet pandas
-```
-
-3. Execute o aplicativo:
-```bash
+python -m pip install flet pandas openpyxl
 python main.py
 ```
 
-## Uso
-1. Insira suas credenciais de email
-2. Digite palavras-chave separadas por vírgula
-3. Clique em "Analisar Emails"
-4. Aguarde o processamento
-5. Um arquivo `resultados_emails.xlsx` será gerado
+A autenticação depende da configuração da conta e do servidor IMAP. Para validar a exportação, use uma caixa de teste com mensagens de exemplo. Consulte a [licença](./LICENSE) antes de redistribuir o código.
 
-## Notas de Segurança
-- Use uma **Senha de Aplicativo** ao invés da senha principal
-- O código não armazena credenciais
-- Recomendado para contas de teste
-
-## Limitações
-- Processa no máximo 50 emails por execução
-- Suporte apenas para Outlook/Office365
-- Requer conexão com internet
-
-## Erros Comuns
-- **Login falhou**: Verifique as credenciais e habilite autenticação de dois fatores
-- **Sem conexão**: Verifique sua conexão com a internet
-- **Arquivo bloqueado**: Feche o Excel antes de executar
-
-## Licença
-MIT License - veja [LICENSE](LICENSE) para detalhes
-
+[Portfólio de João Victor Oliveira](https://github.com/jvoliveirafinancasdados)
